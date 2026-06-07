@@ -1,0 +1,378 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genial Gelato</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <h1 class="brand-title-splash">Genial Gelato</h1>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <header class="main-header">
+        <span class="brand-name">Genial Gelato</span>
+        <button id="admin-access-btn" class="admin-gear-btn">⚙️</button>
+    </header>
+
+    <div class="app-container">
+
+        <section id="view-inicio" class="app-page active">
+            <div class="welcome-hero">
+                <h2>¡Bienvenidos!</h2>
+                <p>Descubre el sabor original en cada momento.</p>
+            </div>
+            
+            <div class="carousel-section">
+                <h3 class="section-subtitle">Momentos Genial Gelato</h3>
+                <div class="modern-carousel" id="customer-carousel">
+                    <div class="carousel-track" id="carousel-track-images">
+                        <div class="carousel-item-placeholder">Cargando momentos...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-menu" class="app-page">
+            <div class="menu-header-sticky">
+                <h2 class="page-title">Nuestro Menú</h2>
+                <div class="category-pills-nav" id="category-pills">
+                    </div>
+            </div>
+
+            <div class="products-grid-container" id="menu-products-display">
+                </div>
+        </section>
+
+        <section id="view-resenas" class="app-page">
+            <h2 class="page-title">Opiniones de la Comunidad</h2>
+            <div class="reviews-feed" id="reviews-feed-container">
+                </div>
+        </section>
+
+        <section id="view-contacto" class="app-page">
+            <h2 class="page-title">Contacto y Pedidos</h2>
+            
+            <div class="info-card-modern">
+                <div class="info-item">
+                    <span class="info-icon">📍</span>
+                    <div>
+                        <h4>Dirección del local</h4>
+                        <p id="text-direccion">Cargando ubicación...</p>
+                    </div>
+                </div>
+                
+                <div class="map-wrapper" id="map-container"></div>
+
+                <a href="#" id="main-whatsapp-btn" class="action-whatsapp-button" target="_blank">
+                    <span class="whatsapp-icon">💬</span> Enviar pedido por WhatsApp
+                </a>
+            </div>
+        </section>
+
+
+        <section id="view-admin" class="app-page admin-panel-view">
+            <div class="admin-header">
+                <button id="close-admin-btn" class="back-btn">⬅ Volver</button>
+                <h2>Panel de Control</h2>
+            </div>
+
+            <div class="admin-menu-tabs">
+                <button class="admin-tab-btn active" data-target="panel-datos">Negocio</button>
+                <button class="admin-tab-btn" data-target="panel-productos">Productos</button>
+                <button class="admin-tab-btn" data-target="panel-carrusel">Carrusel</button>
+            </div>
+
+            <div class="admin-sections-container">
+                <div id="panel-datos" class="admin-subpage active">
+                    <div class="form-group">
+                        <label>WhatsApp de Pedidos</label>
+                        <input type="tel" id="adm-phone" value="5355998674">
+                    </div>
+                    <div class="form-group">
+                        <label>Dirección Física</label>
+                        <input type="text" id="adm-address">
+                    </div>
+                    <button id="save-basic-data" class="btn-primary-admin">Actualizar Datos</button>
+                </div>
+
+                <div id="panel-productos" class="admin-subpage">
+                    <h3>Nuevo Producto</h3>
+                    <div class="form-group">
+                        <label>Imagen del Producto</label>
+                        <input type="file" id="adm-prod-img" accept="image/*" class="custom-file-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="adm-prod-name">
+                    </div>
+                    <div class="form-group">
+                        <label>Precio</label>
+                        <input type="number" id="adm-prod-price">
+                    </div>
+                    <div class="form-group">
+                        <label>Sección/Categoría</label>
+                        <input type="text" id="adm-prod-cat" placeholder="Ej: Helados, Bebidas">
+                    </div>
+                    <button id="save-new-product" class="btn-primary-admin">Subir al Menú</button>
+                </div>
+
+                <div id="panel-carrusel" class="admin-subpage">
+                    <h3>Añadir Foto al Carrusel</h3>
+                    <div class="form-group">
+                        <label>Seleccionar Foto desde el móvil</label>
+                        <input type="file" id="adm-carousel-img" accept="image/*">
+                    </div>
+                    <button id="save-carousel-img" class="btn-primary-admin">Agregar Foto de Cliente</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <nav class="bottom-nav-bar">
+        <button class="nav-item active" data-view="view-inicio">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Inicio</span>
+        </button>
+        <button class="nav-item" data-view="view-menu">
+            <span class="nav-icon">🍦</span>
+            <span class="nav-label">Menú</span>
+        </button>
+        <button class="nav-item" data-view="view-resenas">
+            <span class="nav-icon">⭐</span>
+            <span class="nav-label">Reseñas</span>
+        </button>
+        <button class="nav-item" data-view="view-contacto">
+            <span class="nav-icon">📍</span>
+            <span class="nav-label">Contacto</span>
+        </button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html><style>/* ==========================================================================
+   VARIABLES DE COLOR (Basadas exactamente en el logo de Genial Gelato)
+   ========================================================================== */
+:root {
+    --color-rojo: #D6001C;         /* Rojo intenso de las letras y borde */
+    --color-rosa-fondo: #FFD3D6;   /* Rosa pastel del círculo del logo */
+    --color-rosa-claro: #FFF0F1;   /* Un rosa aún más suave para fondos limpios */
+    --color-blanco: #FFFFFF;       /* Blanco puro para el helado y tarjetas */
+    --color-amarillo-borde: #FFC82B; /* Amarillo de las líneas del cono */
+    --color-texto-oscuro: #2C2C2C;  /* Gris muy oscuro para lecturas cómodas */
+    --color-gris-claro: #F5F5F5;
+    --fuente-principal: 'Poppins', sans-serif;
+}
+
+/* ==========================================================================
+   ESTILOS GENERALES Y RESETEO
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--fuente-principal);
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--color-rosa-claro);
+    color: var(--color-texto-oscuro);
+    overflow-x: hidden;
+    padding-top: 60px; /* Espacio para el encabezado fijo */
+    padding-bottom: 80px; /* Espacio para la barra inferior fija */
+}
+
+/* Ocultar elementos lógicamente */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   PANTALLA DE CARGA (SPLASH SCREEN)
+   ========================================================================== */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--color-rosa-fondo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease;
+}
+
+.splash-content {
+    text-align: center;
+}
+
+.brand-title-splash {
+    font-size: 2.5rem;
+    color: var(--color-rojo);
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--color-blanco);
+    border-top: 4px solid var(--color-rojo);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   ENCABEZADO SUPERIOR (FIXED HEADER)
+   ========================================================================== */
+.main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: var(--color-blanco);
+    border-bottom: 3px solid var(--color-rojo);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.brand-name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-rojo);
+}
+
+.admin-gear-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* ==========================================================================
+   CONTENEDOR DE PÁGINAS Y VISTAS
+   ========================================================================== */
+.app-container {
+    width: 100%;
+    max-width: 600px; /* Optimizado para verse como móvil en PC también */
+    margin: 0 auto;
+    padding: 15px;
+}
+
+.app-page {
+    display: none; /* Se ocultan por defecto */
+    animation: fadeIn 0.4s ease;
+}
+
+.app-page.active {
+    display: block; /* Solo se muestra la pestaña activa */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page-title {
+    font-size: 1.6rem;
+    color: var(--color-rojo);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   SECCIÓN INICIO Y CARRUSEL
+   ========================================================================== */
+.welcome-hero {
+    background-color: var(--color-blanco);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(214, 0, 28, 0.05);
+    margin-bottom: 25px;
+    border: 1px solid var(--color-rosa-fondo);
+}
+
+.welcome-hero h2 {
+    color: var(--color-rojo);
+    margin-bottom: 5px;
+}
+
+.carousel-section {
+    width: 100%;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--color-texto-oscuro);
+}
+
+.modern-carousel {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none; /* Ocultar barra en Firefox */
+}
+
+.modern-carousel::-webkit-scrollbar {
+    display: none; /* Ocultar barra en Chrome/Safari */
+}
+
+.carousel-track {
+    display: flex;
+    gap: 15px;
+}
+
+/* Tarjetas de fotos dentro del carrusel */
+.carousel-track img, .carousel-item-placeholder {
+    width: 260px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    scroll-snap-align: start;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 2px solid var(--color-blanco);
+}
+
+.carousel-item-placeholder {
+    background-color: var(--color-rosa-fondo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--color-rojo);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   SECCIÓN MENÚ (HIPERVÍNCULOS DE CATEGORÍAS Y
+</style>
